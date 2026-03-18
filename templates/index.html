@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Stock Sentiment</title>
+</head>
+<body>
+  <h1>Stock Sentiment Analyzer</h1>
+  <input id="news" placeholder="Enter news..." />
+  <button onclick="analyze()">Analyze</button>
+
+  <h2 id="result"></h2>
+
+  <script>
+async function analyze() {
+  const text = document.getElementById("news").value;
+
+  const res = await fetch("/analyze", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ text })
+  });
+
+  const data = await res.json();
+  document.getElementById("result").innerText = data.sentiment;
+}
+</script>
+</body>
+</html>
